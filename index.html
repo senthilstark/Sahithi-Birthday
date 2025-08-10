@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, Sahithi</title>
+  <meta name="description" content="A simple, heartfelt birthday wish for Sahithi from Senthil Anand." />
+  <style>
+    :root {
+      /* purple palette (visual only) */
+      --bg1:#4b006e; --bg2:#6a0dad; --bg3:#b366ff;
+      --accent:#ffb3ff; --text:#fff; --muted:#e6d4f5;
+    }
+    * { box-sizing:border-box; }
+    html,body { height:100%; }
+    body {
+      margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 10% 10%, rgba(255,255,255,0.06), transparent 60%),
+                  radial-gradient(1000px 700px at 90% 20%, rgba(255,255,255,0.05), transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 200% 200%;
+      animation: bgshift 18s ease-in-out infinite;
+      display:grid; place-items:center;
+      overflow:hidden;
+    }
+    @keyframes bgshift {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    canvas#bg, canvas#confetti { position: fixed; inset: 0; pointer-events:none; }
+    canvas#bg { z-index: 0; filter: blur(0.2px); opacity: 0.55; }
+    canvas#confetti { z-index: 3; }
+
+    .card {
+      position: relative; z-index: 2;
+      width: min(720px, 92vw); min-height: 60vh;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.35);
+      padding: 24px; overflow: hidden;
+    }
+
+    header { text-align:center; margin-bottom: 8px; }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; background: rgba(255,255,255,0.12); font-size:12px; letter-spacing:.6px; color:var(--muted); }
+    h1 { margin:10px 0 8px; font-size: clamp(24px,5vw,40px); line-height:1.1; }
+    p.lead { margin:0; color:var(--muted); }
+
+    .progress { height:6px; background: rgba(255,255,255,0.15); border-radius:6px; overflow:hidden; margin:14px 0 6px;}
+    .progress > div { height:100%; width:0%; background: linear-gradient(90deg, var(--accent), #d580ff); transition: width .35s ease; }
+
+    .screen { display:none; opacity:0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+    .screen.active { display:block; opacity:1; transform: translateY(0); }
+    .center { text-align:center; }
+
+    button.cta {
+      appearance:none; border:none; cursor:pointer;
+      margin:18px auto 6px; display:inline-flex; align-items:center; gap:10px;
+      padding:14px 18px; border-radius:14px; font-size:16px; font-weight:700;
+      background: radial-gradient(80% 120% at 20% 20%, #ffb3ff, #d580ff 60%, #a64dff 110%);
+      color:#230e23; box-shadow:0 8px 24px rgba(191,128,255,.35);
+      transition: transform .08s ease;
+    }
+    button.cta:active { transform: translateY(1px) scale(.995); }
+
+    .quote {
+      font-size: clamp(18px, 3.6vw, 24px);
+      line-height: 1.5;
+      background: rgba(0,0,0,0.25);
+      border-left: 4px solid var(--accent);
+      padding: 16px; border-radius: 10px; margin: 16px 0;
+    }
+
+    footer { margin-top:16px; text-align:center; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <!-- background: stardust + occasional shooting star -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- confetti for the big wish -->
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="card" role="main" aria-live="polite">
+    <header>
+      <span class="pill">August 14 • Alabama, USA</span>
+      <h1>Happy Birthday, Sahithi</h1>
+      <p class="lead">A little page from Senthil Anand</p>
+      <div class="progress"><div id="bar"></div></div>
+    </header>
+
+    <!-- Tap 1 -->
+    <section class="screen active center" id="s0">
+      <p class="quote">I wanted this wish to arrive slowly—one tap at a time—so you feel every word the way I mean it.</p>
+      <button class="cta" data-next="s1">Begin</button>
+    </section>
+
+    <!-- Tap 2 -->
+    <section class="screen center" id="s1">
+      <p class="quote">You make busy days gentler and quiet moments feel like home.</p>
+      <button class="cta" data-next="s2">Next</button>
+    </section>
+
+    <!-- Tap 3 -->
+    <section class="screen center" id="s2">
+      <p class="quote">I admire how you care for people, the steadiness you carry, and the warmth you leave behind.</p>
+      <button class="cta" data-next="s3">Next</button>
+    </section>
+
+    <!-- Tap 4 -->
+    <section class="screen center" id="s3">
+      <p class="quote">For the year ahead: mornings that start soft, work that excites you, and small surprises that find you when you need them.</p>
+      <button class="cta" data-next="s4">Next</button>
+    </section>
+
+    <!-- Tap 5 -->
+    <section class="screen center" id="s4">
+      <p class="quote">From me—one promise: I’ll keep cheering for you loudly and standing by you softly. — <strong>Senthil Anand</strong></p>
+      <button class="cta" data-next="s5" id="bigWish">Show the big wish</button>
+    </section>
+
+    <!-- Final -->
+    <section class="screen center" id="s5">
+      <h1 style="margin-top:10px">HAPPY BIRTHDAY, SAHITHI</h1>
+      <p class="quote" style="font-size:clamp(20px,4.2vw,28px); border-left-color: transparent; background: rgba(0,0,0,0.18);">
+        May this year be kind to your heart, bright to your hopes, and generous to your dreams. Have a beautiful birthday.
+      </p>
+      <button class="cta" id="replay">Replay</button>
+      <footer>With love, <strong>Senthil Anand</strong></footer>
+    </section>
+  </div>
+
+  <script>
+    /* ----- flow between screens ----- */
+    const screens = ['s0','s1','s2','s3','s4','s5'];
+    let idx = 0; const bar = document.getElementById('bar');
+
+    function show(id){
+      screens.forEach(s => {
+        const el = document.getElementById(s);
+        if (el) el.classList.toggle('active', s === id);
+      });
+      idx = screens.indexOf(id);
+      if (bar) bar.style.width = ((idx)/(screens.length-1))*100 + '%';
+    }
+
+    document.querySelectorAll('button[data-next]').forEach(btn =>
+      btn.addEventListener('click', () => show(btn.getAttribute('data-next')))
+    );
+
+    const replayBtn = document.getElementById('replay');
+    if (replayBtn) replayBtn.addEventListener('click', () => show('s0'));
+
+    /* ----- confetti for the big wish ----- */
+    const confetti = document.getElementById('confetti');
+    const cctx = confetti.getContext('2d');
+    let CW, CH, conf = [];
+    function resizeConfetti(){ CW = confetti.width = innerWidth; CH = confetti.height = innerHeight; }
+    addEventListener('resize', resizeConfetti, {passive:true}); resizeConfetti();
+
+    function CParticle(){
+      this.x=Math.random()*CW; this.y=-10;
+      this.w=6+Math.random()*6; this.h=this.w*0.6;
+      this.vx=-1+Math.random()*2; this.vy=2+Math.random()*3;
+      this.rot=Math.random()*360; this.vr=-6+Math.random()*12;
+      this.color=`hsl(${Math.floor(Math.random()*360)},95%,72%)`;
+    }
+    function cdraw(){
+      cctx.clearRect(0,0,CW,CH);
+      conf.forEach(p=>{
+        cctx.save(); cctx.translate(p.x,p.y); cctx.rotate(p.rot*Math.PI/180);
+        cctx.fillStyle=p.color; cctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        cctx.restore(); p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      });
+      conf = conf.filter(p=>p.y<CH+20);
+      requestAnimationFrame(cdraw);
+    }
+    requestAnimationFrame(cdraw);
+    function burst(n=160){ for(let i=0;i<n;i++) conf.push(new CParticle()); }
+    const bigWishBtn = document.getElementById('bigWish');
+    if (bigWishBtn) bigWishBtn.addEventListener('click', burst);
+
+    /* ----- background: drifting stardust + occasional shooting star ----- */
+    const bg = document.getElementById('bg');
+    const btx = bg.getContext('2d', { alpha: true });
+    let BW, BH, dust = [], trails = [];
+
+    function resizeBG(){ BW = bg.width = innerWidth; BH = bg.height = innerHeight; }
+    addEventListener('resize', resizeBG, {passive:true}); resizeBG();
+
+    function Dust(){ this.reset(true); }
+    Dust.prototype.reset = function(initial){
+      this.x=Math.random()*BW;
+      this.y=initial?Math.random()*BH:BH+Math.random()*80;
+      this.r=0.6+Math.random()*2.2;
+      this.alpha=0.25+Math.random()*0.45;
+      this.vx=-0.15+Math.random()*0.3;
+      this.vy=-0.35-Math.random()*0.45;
+      this.tw=Math.random()*Math.PI*2;
+      this.twSpeed=0.006+Math.random()*0.01;
+      this.hue=270+Math.floor(Math.random()*40);
+      this.sat=60+Math.floor(Math.random()*30);
+      this.lit=60+Math.floor(Math.random()*20);
+    };
+    function spawnDust(n){ for(let i=0;i<n;i++) dust.push(new Dust()); }
+
+    function ShootingStar(){
+      const side = Math.random() < 0.5 ? 1 : -1;
+      this.x = side === 1 ? BW + 40 : -40;
+      this.y = 40 + Math.random() * (BH*0.35);
+      this.vx = side === 1 ? -8 - Math.random()*4 : 8 + Math.random()*4;
+      this.vy = 2 + Math.random()*2;
+      this.len = 120 + Math.random()*80;
+      this.life = 0; this.maxLife = 60 + Math.floor(Math.random()*30);
+    }
+
+    function drawBG(){
+      btx.clearRect(0,0,BW,BH);
+
+      // dust
+      dust.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.tw += p.twSpeed;
+        if (p.y < -20 || p.x < -20 || p.x > BW+20) p.reset(false);
+        const twinkle = 0.6 + 0.4*Math.sin(p.tw);
+        btx.beginPath();
+        btx.fillStyle = `hsla(${p.hue}, ${p.sat}%, ${p.lit}%, ${p.alpha * twinkle})`;
+        btx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        btx.fill();
+      });
+
+      // shooting stars
+      trails.forEach(s => {
+        s.x += s.vx; s.y += s.vy; s.life++;
+        const t = s.life / s.maxLife;
+        const endX = s.x, endY = s.y;
+        const startX = endX - s.vx * (s.len/10);
+        const startY = endY - s.vy * (s.len/10);
+        btx.strokeStyle = `rgba(255, 230, 255, ${0.25*(1-t)})`;
+        btx.lineWidth = 2;
+        btx.beginPath();
+        btx.moveTo(startX, startY);
+        btx.lineTo(endX, endY);
+        btx.stroke();
+      });
+      trails = trails.filter(s => s.life < s.maxLife);
+
+      if (Math.random() < 0.007) trails.push(new ShootingStar());
+      requestAnimationFrame(drawBG);
+    }
+
+    spawnDust(140);
+    requestAnimationFrame(drawBG);
+  </script>
+</body>
+</html>
